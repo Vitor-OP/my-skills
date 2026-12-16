@@ -44,6 +44,23 @@ without the user's say-so.
 - Negative and neutral results are reported as they are — a collapsed
   ablation is a finding, not a failure to hide.
 
+### Human writing: avoid AI tells while writing
+A fix-pass (`humanizer` skill) exists, but the rules below apply from the
+first sentence, so the cleanup at the end is small:
+- No inflated praise of any work, own or others': replace "outstanding",
+  "excellent", "promising" with the result or measurement that earned them.
+- No staging: not-X-but-Y framing, one-line closers ("That is the real
+  win"), "it is worth noting", forced triads, announced structure
+  ("First... Second... Finally").
+- No stock AI vocabulary: delve, crucial, pivotal, landscape, tapestry,
+  underscore, seamless, leverage, showcase, testament, robust (as praise).
+- State the fact and stop: no moral drawn after an example or result.
+- Keep the writer's genuine voice: a precise vivid phrase is welcome
+  ("buy back the margin"); inflate nothing, flatten nothing.
+- Final pass of a document: apply the `humanizer` skill in academic
+  register (impersonal voice, prose only, protect math, citations and
+  numbers).
+
 ### Consistency and mechanics
 - One term per concept, everywhere (define macros in main.tex for recurring
   notation and dataset names).
