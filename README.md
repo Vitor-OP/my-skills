@@ -19,3 +19,4 @@ ln -s ~/skills/agents ~/.agents/skills
 Each skill is a directory with a `SKILL.md` (YAML frontmatter + Markdown
 instructions), possibly with support files. See Vibe's skill-creator docs for
 the format.
+Upstream: https://github.com/RinDig/icm-architect @ 8bc2f5610d3843b3ffa31a142effe6b6337fef3c
