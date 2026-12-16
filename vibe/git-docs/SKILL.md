@@ -9,8 +9,6 @@ This skill turns the **current changes** (a commit, a staged diff, or a branch v
 
 This is **not** tied to MkDocs or any site generator — it produces plain markdown files under `docs/` that any tool can later render.
 
-**Language Instruction:** Write all output, announcements, and proposed file content in the same language the user used to trigger this skill.
-
 ## Workflow
 
 ### Step 1: Determine the scope of changes

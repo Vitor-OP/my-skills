@@ -12,9 +12,6 @@ Two modes. Detect which one applies before doing anything:
 - **Writing mode**: a `WRITING.md` exists next to the paper (or the user asks
   to write/edit sections). → Steps 6–8. Never re-scaffold an existing paper.
 
-Write all chat replies in the language the user writes in; the paper itself
-follows the user's stated language for the document (default: English).
-
 ## Step 1 — Locate or choose the paper directory
 
 The user gives a directory (default: `report/` under the project root, or the

@@ -1,6 +1,6 @@
 # Report template — reference
 
-Loaded on-demand by `SKILL.md` Step 5. Defines the link conventions, omission rules, and the fixed structure of the rendered report. The Language Instruction in `SKILL.md` applies — translate every fixed heading, label, callout, and column header into the user's language; section emoji icons are language-neutral; file paths, branch names, tag names, commit SHAs, PR titles, CLI syntax, and conventional-commit prefixes stay verbatim.
+Loaded on-demand by `SKILL.md` Step 5. Defines the link conventions, omission rules, and the fixed structure of the rendered report. Section emoji icons are language-neutral; file paths, branch names, tag names, commit SHAs, PR titles, CLI syntax, and conventional-commit prefixes stay verbatim.
 
 ## Link conventions
 

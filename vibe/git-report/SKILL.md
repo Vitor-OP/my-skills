@@ -7,8 +7,6 @@ description: "Generates a structured GitHub PR digest for a time window — what
 
 Produce a structured digest of GitHub PRs merged or in flight against a project's protected branches (`main` or `master`, `develop`, `release`), scoped to a time window. The report opens with a **functional summary** (what was delivered for the business), then details merged PRs, in-flight PRs, points of attention, and concrete suggestions.
 
-**Language Instruction:** This skill file is written in English. Detect the language the user used to trigger the skill and translate every heading, label, callout, narrative paragraph, table column header, status value, save-confirmation line, and any other fixed copy into that language before showing it to the user. Default to English if the user's language is unclear. **Leave verbatim:** file paths, branch names, tag names, commit SHAs, PR titles (exactly as they appear, only stripping `@mentions` and `Co-Authored-By:` lines), CLI command syntax, conventional-commit prefixes (`feat:`, `fix:`, etc.), script names, and section markers like `===MERGED===`.
-
 ## Hard Rules — read first
 
 - **NEVER name people.** No author, reviewer, approver, mention. Identity fields are stripped by the fetch script via `jq`, but also strip any `@mention` from PR titles or descriptions before quoting.
@@ -19,7 +17,7 @@ Produce a structured digest of GitHub PRs merged or in flight against a project'
 
 ## Workflow
 
-Copy this checklist into your response and check items off as you complete each step. **Translate the checklist labels into the user's language per the Language Instruction.**
+Copy this checklist into your response and check items off as you complete each step.
 
 ```
 - [ ] Step 1: Resolve time window
@@ -34,18 +32,18 @@ Copy this checklist into your response and check items off as you complete each 
 
 Parse the user's phrasing into an absolute `SINCE` / `UNTIL` pair (ISO `YYYY-MM-DD`). Today's date is in the environment.
 
-Match the **semantic intent** of the user's phrasing, regardless of the language used. The examples are illustrative — interpret equivalents in any language.
+Match the **semantic intent** of the user's phrasing. The examples are illustrative — interpret close equivalents.
 
-| Semantic intent | Resolution | Example phrasings (any language) |
+| Semantic intent | Resolution | Example phrasings |
 |---|---|---|
-| Last 7 days | `SINCE = today − 7d`, `UNTIL = today` | "last week" · "dernière semaine" · "última semana" · … |
-| Last 30 days | `SINCE = today − 30d`, `UNTIL = today` | "last month" · "dernier mois" · … |
-| Last sprint | Default 14 days; ask once if sprint length unknown | "last sprint" · "dernier sprint" · … |
-| Since a specific date | `SINCE = <date>`, `UNTIL = today` | "since X" · "depuis X" · "desde X" · … |
-| Between two dates | `SINCE = d1`, `UNTIL = d2` | "between A and B" · "entre A et B" · … |
+| Last 7 days | `SINCE = today − 7d`, `UNTIL = today` | "last week" · "the past 7 days" · … |
+| Last 30 days | `SINCE = today − 30d`, `UNTIL = today` | "last month" · "the past 30 days" · … |
+| Last sprint | Default 14 days; ask once if sprint length unknown | "last sprint" · … |
+| Since a specific date | `SINCE = <date>`, `UNTIL = today` | "since X" · "from X onwards" · … |
+| Between two dates | `SINCE = d1`, `UNTIL = d2` | "between A and B" · "from A to B" · … |
 | Nothing specified | Ask once, propose "last 7 days" as the default | — |
 
-Echo the resolved window in one line **before** running anything else, in the user's language. English default: `📅 Period analyzed: YYYY-MM-DD → YYYY-MM-DD`.
+Echo the resolved window in one line **before** running anything else: `📅 Period analyzed: YYYY-MM-DD → YYYY-MM-DD`.
 
 ### Step 2: Verify the `gh` CLI
 
@@ -58,8 +56,6 @@ gh auth status >/dev/null 2>&1 || { echo "unauthenticated"; }
 
 - If `gh` is not installed: point the user to https://cli.github.com and stop.
 - If `gh` is installed but unauthenticated: propose `gh auth login` and stop.
-
-Both messages should be rendered in the user's language.
 
 ### Step 3: Fetch PR + branch + tag data
 
@@ -130,7 +126,7 @@ If the row's `sha` matches **any** of those (full or 8-char prefix), it's a merg
 For each row in `OPEN` (filtered to protected target branches):
 - **Opened** = today − `created_at` (in days) — how long the PR has been open.
 - **Last activity** = today − `updated_at` (in days) — last push, comment, or label change. A draft opened 20 days ago but pushed-to yesterday is not actually aging; this column makes that visible.
-- **Status**: `draft` if `draft: true`, else "in review" (or its translation in the user's language).
+- **Status**: `draft` if `draft: true`, else "in review".
 
 In the rendered "In flight" table, show both `Opened` and `Last activity` columns. Sort **oldest-first by `Last activity`** (stalest PR at the top) — those are the PRs that most likely need a finish-or-park decision.
 
@@ -143,8 +139,8 @@ For each row in `BRANCHES`:
 #### 4h. Last production deployment
 
 From `LAST_PROD_TAG`:
-- If `{}` (empty), render a "No production tag found (excluding -rc/-alpha/-beta/-pre)" line, in the user's language.
-- Else: compute relative days = today − `date`. If `date` is within `[SINCE, UNTIL]`, append "in the window" (translated). Otherwise append "N days ago" (translated).
+- If `{}` (empty), render a "No production tag found (excluding -rc/-alpha/-beta/-pre)" line.
+- Else: compute relative days = today − `date`. If `date` is within `[SINCE, UNTIL]`, append "in the window". Otherwise append "N days ago".
 
 ### Step 5: Render report
 
@@ -184,19 +180,19 @@ Apply the template using the data classified in Step 4. Substitute the placehold
 - `<file path>` — from the per-PR file lists in `CHANGED_FILES` (URL constructed per the link conventions).
 - Counts, titles, dates, ages — from the per-PR data + Step 4 classifications.
 
-Translate every fixed string (headings, callouts, status values, column headers) into the user's language per the Language Instruction at the top of this file. Section emoji icons stay verbatim; file paths, branch names, tag names, commit SHAs, PR titles, CLI syntax, and conventional-commit prefixes also stay verbatim.
+Keep section emoji icons, file paths, branch names, tag names, commit SHAs, PR titles, CLI syntax, and conventional-commit prefixes verbatim.
 
 ### Step 6: Output & persistence
 
 **By default: print the report inline AND save it to disk.** Both happen on every run unless the user explicitly opts out.
 
-**Opt-out detection (semantic).** If the user signals — in any language — that they do not want a file written, skip the save step. Examples of opt-out phrasings: *"inline only"*, *"don't save"*, *"no file"*, *"juste à l'écran"*, *"sans fichier"*, *"ne sauvegarde pas"*. Match the intent, not the literal wording.
+**Opt-out detection (semantic).** If the user signals that they do not want a file written, skip the save step. Examples of opt-out phrasings: *"inline only"*, *"don't save"*, *"no file"*, *"just on screen"*. Match the intent, not the literal wording.
 
 **Otherwise, ensure persistence using the following declarative rules:**
 
 1. **Protect the temporary directory:** Ensure that the `tmp/` directory is ignored by Git. If `tmp/` is not already covered by the repository's `.gitignore` file, append `tmp/` to it to prevent accidental commits of generated reports. Do not prompt the user for permission to do this, but notify them if you modified `.gitignore`.
 2. **Save the report:** Save the generated Markdown report to a file inside the `tmp/git/` directory. Create the directory if it does not exist. Use a filename like `tmp/git/weekly-report_<UNTIL>_<window-slug>.md` (e.g., `tmp/git/weekly-report_2026-05-15_last-week.md`). Handle name collisions gracefully (e.g., append `-2`).
-3. **Confirm execution:** Emit a single confirmation line in the user's language (e.g., `💾 Report saved: tmp/git/<file>.md`). Add a second line if you had to update `.gitignore`.
+3. **Confirm execution:** Emit a single confirmation line (e.g., `💾 Report saved: tmp/git/<file>.md`). Add a second line if you had to update `.gitignore`.
 
 **Other output rules:**
 - The report is the **only** thing displayed in the final answer (besides the `💾` save-confirmation line when applicable). No "Here is the report..." preamble.
@@ -207,5 +203,5 @@ Translate every fixed string (headings, callouts, status values, column headers)
 
 - **Read-only.** No `git push`, `commit`, `merge`, `rebase`, `reset`, `tag`, `branch -D`, `gc`, `clean`, `restore`. No `gh pr create/update/close/merge`, no `gh issue create`, no `gh repo *` write commands.
 - **No identities** in input flags, no identities in output text. The fetch script strips author/reviewer/approver fields; the model must not re-introduce them from PR titles, descriptions, or hallucination.
-- If the user asks *"who did what"* (in any language), refuse politely and propose an anonymized alternative (e.g. *"X PRs merged in this area — would you like a per-file breakdown?"*).
+- If the user asks *"who did what"*, refuse politely and propose an anonymized alternative (e.g. *"X PRs merged in this area — would you like a per-file breakdown?"*).
 - If a secret pattern appears in a PR title or description, flag the PR but **never paste the matched value** — describe it as `<REDACTED>`.

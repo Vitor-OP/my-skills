@@ -9,14 +9,6 @@ Perform a structured review of a LaTeX paper from its sources only. The output
 is a review file on disk plus a short chat summary. Never compile the paper and
 never edit the paper's .tex sources — the deliverable is the review report.
 
-## Language (applies everywhere)
-
-Write every chat message and the entire review report in the language the user
-writes in during the conversation. The paper's language does NOT set yours —
-reviewing a French or Chinese paper for an English-speaking user is still done
-in English. Never switch languages mid-review; if the language of the user's
-messages is unclear, continue in their most recent message's language.
-
 ## Work in progress that must terminate in a report (applies everywhere)
 
 - Before Step 1, create a todo list: one item per step below, plus one item per
@@ -169,8 +161,7 @@ Finding rows reference locations as `path/to/file.tex` plus, when helpful, a
 
 ## Step 6 — Summarize in chat
 
-End with a short chat summary — in the user's language per the Language rule —
-covering: paper, section count, figure count (viewed / not viewable), counts
+End with a short chat summary covering: paper, section count, figure count (viewed / not viewable), counts
 per severity, the top-3 priorities, and the path of the written review file. No
 long paste of the report; the file carries the detail. If any review pass was
 skipped due to running out of time or context, say so explicitly here.

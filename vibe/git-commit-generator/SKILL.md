@@ -19,11 +19,6 @@ This skill is **suggestion-only**. Unless the user **explicitly** requests execu
 
 **Offering execution is allowed; performing it is not:** You may **propose** to run commits at the end (with full recap per Step 7). **Zero** `git add` / `git commit` until the user **explicitly** chooses to proceed (all, subset, or none). If they choose none or do not answer, stop — no git writes.
 
-**Language (default audience: French-speaking users):**
-- **Same language as the user:** Explanations, warnings, prompts, summaries, and `AskUserQuestion` labels must be in the **same language as the user's message** (e.g. question in English → reply in English).
-- **Skill invoked without a conversational message** (slash command, bare trigger, “generate commits”, etc.): use **French** for all questions, confirmations, and narrative output.
-- **Commit messages** (`<type>: <description>`, body if any): follow detected repository conventions or **English** Conventional Commits by default — do not translate commit titles into French unless the repo history clearly uses French commit messages.
-
 ---
 
 ## Step 1 — Check Git Status & Resolve Staged/Unstaged Ambiguity
@@ -133,7 +128,7 @@ To persist the suggestions and keep a clean workspace, the agent must save the g
 
 ## Step 7 — Output Format & Execution Offer
 
-Present the output with the following sections (in the language determined by the rules above):
+Present the output with the following sections:
 
 1. **Context & Choice Summary:**
    - Indicate which base of modifications was analyzed (Staged only, Unstaged only, or Staged + Unstaged).
@@ -150,9 +145,9 @@ Present the output with the following sections (in the language determined by th
      git add src/auth/login.ts src/auth/jwt.ts && git commit -m "feat(auth): add JWT-based session management"
      ```
 3. **Repository Convention Warning (If Applicable):**
-   - If the messages were written using a legacy repository pattern that **violates** Conventional Commits, append a highly visible warning **in the language determined by the rules above** (do not copy a fixed locale from this skill).
+   - If the messages were written using a legacy repository pattern that **violates** Conventional Commits, append a highly visible warning.
    - **Meaning to convey:** the suggested commit messages follow a pattern detected in the repository history (cite an example prefix or format when known), which does not comply with the standard Conventional Commits specification.
-   - *Illustrative shape only (adapt wording and language):* ⚠️ Warning: The commit messages above were generated following a specific pattern detected in the repository history (e.g., `...`), which does not comply with the standard Conventional Commits specification.
+   - *Illustrative shape only (adapt wording):* ⚠️ Warning: The commit messages above were generated following a specific pattern detected in the repository history (e.g., `...`), which does not comply with the standard Conventional Commits specification.
 
 ### Offer Execution (Optional — Never Automatic)
 

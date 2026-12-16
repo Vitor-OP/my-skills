@@ -7,8 +7,6 @@ description: "Audits a project's SQL files against BigQuery slot-consumption bes
 
 This skill audits every SQL file in the current repository against the BigQuery slot-consumption best practices, reports findings ranked by impact, and proposes optimizations. The exact file extensions and conventions (templating, ref resolution, model identification) are auto-detected per build framework — see Step 1. **Never rewrite files yourself — propose, let the user apply.**
 
-**Language Instruction:** This skill file is written in English. Detect the language the user used to trigger the skill and translate every label, template, summary, announcement, and proposed snippet into that language before showing it to the user. Leave verbatim: SQL code, file paths, command syntax, rule IDs (e.g., `R01-SELECT-STAR`), and the names of CLI tools.
-
 **Scope:** All SQL files in the repo, with extensions picked up per the loaded framework reference (`framework-dbt.md` → `.sql`; `framework-dataform.md` → `.sqlx` + `.sql`; `framework-raw-sql.md` → `.sql`). Templated files (Jinja, Dataform `${...}`) are audited in-place via the rules in each framework reference. **Out of scope:** SQL embedded inside Python (Airflow operators, BigQuery client calls) — flag these as skipped at the top of the report. Generated/vendored directories (`target/`, `dbt_packages/`, `node_modules/`, etc.) are excluded.
 
 ## Workflow
@@ -97,7 +95,7 @@ General pattern (regardless of framework):
 
 **Emit the formatted summary block below as plain chat text in your reply.** Tool output from `find` / `grep` does NOT count as showing the user — many UIs (Gemini CLI, Cursor, others) collapse or hide tool results behind a "show more" toggle. The summary must appear in your message body, not in a tool-result panel.
 
-List every file under its category. For each Orphan, append the one-line reason recorded in 2b. Translate labels to the user's language per the Language Instruction.
+List every file under its category. For each Orphan, append the one-line reason recorded in 2b.
 
 ```
 ─────────────────────────────────────
@@ -388,13 +386,13 @@ FROM (
 
 **By default: print the report inline AND save it to disk.** Both happen on every run unless the user explicitly opts out.
 
-**Opt-out detection (semantic).** If the user signals — in any language — that they do not want a file written, skip the save step.
+**Opt-out detection (semantic).** If the user signals that they do not want a file written, skip the save step.
 
 **Otherwise, ensure persistence using the following declarative rules:**
 
 1. **Protect the temporary directory:** Ensure that the `tmp/` directory is ignored by Git. If `tmp/` is not already covered by the repository's `.gitignore` file, append `tmp/` to it to prevent accidental commits of generated reports. Do not prompt the user for permission to do this, but notify them if you modified `.gitignore`.
 2. **Save the report:** Save the generated Markdown report to a file inside the `tmp/bq/` directory. Create the directory if it does not exist. Use a filename like `tmp/bq/slot-audit_<YYYY-MM-DD>.md`. Handle name collisions gracefully (e.g., append `-2`).
-3. **Confirm execution:** Emit a single confirmation line in the user's language (e.g., `💾 Report saved: tmp/bq/slot-audit_<date>.md`). Add a second line if you had to update `.gitignore`.
+3. **Confirm execution:** Emit a single confirmation line (e.g., `💾 Report saved: tmp/bq/slot-audit_<date>.md`). Add a second line if you had to update `.gitignore`.
 
 ### Step 10: Wrap up
 

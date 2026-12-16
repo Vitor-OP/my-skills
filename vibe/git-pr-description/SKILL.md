@@ -9,11 +9,6 @@ Generates and suggests a **title** and a **structured description** ready to pas
 
 **CRITICAL GUARDRAIL:** This skill is strictly restricted to text suggestion, copywriting, and a feedback loop with the user. It **MUST NEVER** execute GitHub commands (such as `gh` or custom scripts) to push branches or automatically create/modify PRs. Its sole purpose is writing and formatting.
 
-**Language:**
-- **Dialogue with the user:** All dialogue with the user (questions, warnings, previews, confirmations, iteration exchanges) must be in the **same language as the user's message** (e.g. question in English → English dialogue, question in French → French dialogue).
-- **Skill invoked without a conversational message** (slash command, bare trigger, “generate PR description”, etc.): default to **English** for all dialogue, questions, confirmations, and narrative output.
-- **PR Title and Description (CRITICAL REQUIREMENT):** The generated Pull Request (PR) title and body/description **MUST ALWAYS be in English**, regardless of the language of the user or the dialogue. Do not translate the PR title or description into French or any other language, even if the user asks in French or if the skill is invoked without a message.
-
 ## Workflow
 
 ### Step 1 — Base Branch Selection & Confirmation (Mandatory)
@@ -104,7 +99,7 @@ After evidence collection and commit pre-processing (Steps 4–5), but **before*
    - List any test scripts/files detected in the PR (if any).
    - Invite the user to describe manual checks, automated runs, environments used, edge cases covered, etc.
 
-3. **Always offer a second option to skip** — e.g. “Passer / je compléterai plus tard” or “Skip — I’ll fill in the test plan later”. If the user skips, leave `## Test plan` out of the description or add a placeholder such as `_To be completed._` — do not invent tests.
+3. **Always offer a second option to skip** — e.g. “Skip — I’ll fill in the test plan later”. If the user skips, leave `## Test plan` out of the description or add a placeholder such as `_To be completed._` — do not invent tests.
 
 4. **If the user provides test details**, add a `## Test plan` section to the PR body (after ## Changes or before ## Impact), formatted as a checklist or bullet list reflecting what the user reported plus any detected automated tests they confirmed running.
 
