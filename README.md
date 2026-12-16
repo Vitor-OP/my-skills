@@ -18,6 +18,11 @@ ln -s ~/skills/agents ~/.agents/skills
 
 | Skill | Scope | Loads when |
 |-------|-------|------------|
+| bq-slot-advisor | vibe | Auditing SQL files against BigQuery slot-consumption best practices; per-query optimizations ranked by impact, framework-aware (dbt, Dataform, raw SQL). |
+| git-commit-generator | vibe | Generating atomic, conventional, context-aware git commit suggestions from the current diff; suggestion-only, never runs git write commands. |
+| git-docs | vibe | Documenting current changes (commit or branch diff) as ADRs or README updates in one consistent docs/ format. |
+| git-mr-description | vibe | Suggesting merge request titles and structured descriptions from git history, ready to paste into GitLab. |
+| git-report | vibe | A structured GitLab MR digest for a time window: delivered, merged, in flight, risks, stale branches; anonymous, read-only. |
 | latex-no-first-person | vibe | Removing first person ("we", "our", "I") from a LaTeX document and rewriting it impersonally; walks every \input/\include file and verifies. |
 | latex-review | vibe | Reviewing a work-in-progress LaTeX paper from its sources: walks every section, views the figures, writes a structured review report. Never compiles. |
 | latex-writing-env | vibe | Setting up an environment to write a new LaTeX paper (report/ structure), or writing any section of a paper with a WRITING.md memory of scientific-writing best practices. |
